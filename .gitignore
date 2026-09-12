@@ -19,6 +19,9 @@ chroma_db/
 .vscode/
 .idea/
 
+# Project documents
+data/documents/
+
 # OS files
 .DS_Store
 Thumbs.db
