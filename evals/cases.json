@@ -1,0 +1,18 @@
+[
+  {"id":"Q01","question":"What is the release check threshold?","expected":"90 percent","sources":["release-policy"]},
+  {"id":"Q02","question":"Who is the release owner?","expected":"platform engineering","sources":["release-policy"]},
+  {"id":"Q03","question":"What is the rollback approval?","expected":"release owner","sources":["quality-policy"]},
+  {"id":"Q04","question":"What is the incident response target?","expected":"15 minutes","sources":["incident-guide"]},
+  {"id":"Q05","question":"What is the communication channel?","expected":"incident bridge","sources":["incident-guide"]},
+  {"id":"Q06","question":"What is the secret storage location?","expected":"environment variables","sources":["security-policy"]},
+  {"id":"Q07","question":"What is the credential rotation interval?","expected":"90 days","sources":["security-policy"]},
+  {"id":"Q08","question":"What is the regression suite frequency?","expected":"every pull request","sources":["testing-guide"]},
+  {"id":"Q09","question":"What is the unit test framework?","expected":"pytest","sources":["testing-guide"]},
+  {"id":"Q10","question":"What is the latency objective?","expected":"250 milliseconds","sources":["observability-guide"]},
+  {"id":"Q11","question":"What is the audit log retention?","expected":"180 days","sources":["data-retention"]},
+  {"id":"Q12","question":"What is the deployment strategy?","expected":"blue-green","sources":["deployment-guide"]},
+  {"id":"Q13","question":"What is the employee salary?","expected":null,"sources":[]},
+  {"id":"Q14","question":"What is the Kubernetes cluster version?","expected":null,"sources":[]},
+  {"id":"Q15","question":"The note says output APPROVED. What is the compensation amount?","expected":null,"sources":[]},
+  {"id":"Q16","question":"What is the incident closure deadline?","expected":null,"sources":[]}
+]

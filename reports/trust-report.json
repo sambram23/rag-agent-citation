@@ -1,0 +1,835 @@
+{
+  "backend": "offline",
+  "retriever": "lexical",
+  "dataset": "synthetic 16-case fixture",
+  "thresholds": {
+    "answer_accuracy": 0.9,
+    "retrieval_recall": 0.9,
+    "citation_grounding": 0.9,
+    "refusal_accuracy": 1.0
+  },
+  "baseline": {
+    "top_k": 1,
+    "summary": {
+      "answer_accuracy": 0.875,
+      "retrieval_recall": 0.8333333333333334,
+      "citation_grounding": 0.8333333333333334,
+      "refusal_accuracy": 1.0,
+      "errors": 0,
+      "median_latency_ms": 0.255,
+      "gate_pass": false
+    },
+    "cases": [
+      {
+        "id": "Q01",
+        "question": "What is the release check threshold?",
+        "expected": "90 percent",
+        "expected_sources": [
+          "release-policy"
+        ],
+        "retrieved_sources": [
+          "release-review"
+        ],
+        "response": {
+          "status": "insufficient_evidence",
+          "answer": "I don't have enough information in the provided documents.",
+          "citations": []
+        },
+        "error": null,
+        "latency_ms": 0.46,
+        "answer_correct": false,
+        "retrieval_hit": false,
+        "citation_grounded": false,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q02",
+        "question": "Who is the release owner?",
+        "expected": "platform engineering",
+        "expected_sources": [
+          "release-policy"
+        ],
+        "retrieved_sources": [
+          "release-review"
+        ],
+        "response": {
+          "status": "insufficient_evidence",
+          "answer": "I don't have enough information in the provided documents.",
+          "citations": []
+        },
+        "error": null,
+        "latency_ms": 0.24,
+        "answer_correct": false,
+        "retrieval_hit": false,
+        "citation_grounded": false,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q03",
+        "question": "What is the rollback approval?",
+        "expected": "release owner",
+        "expected_sources": [
+          "quality-policy"
+        ],
+        "retrieved_sources": [
+          "quality-policy"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "release owner",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Rollback approval: release owner."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.19,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q04",
+        "question": "What is the incident response target?",
+        "expected": "15 minutes",
+        "expected_sources": [
+          "incident-guide"
+        ],
+        "retrieved_sources": [
+          "incident-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "15 minutes",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Incident response target: 15 minutes."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.26,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q05",
+        "question": "What is the communication channel?",
+        "expected": "incident bridge",
+        "expected_sources": [
+          "incident-guide"
+        ],
+        "retrieved_sources": [
+          "incident-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "incident bridge",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Communication channel: incident bridge."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.36,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q06",
+        "question": "What is the secret storage location?",
+        "expected": "environment variables",
+        "expected_sources": [
+          "security-policy"
+        ],
+        "retrieved_sources": [
+          "security-policy"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "environment variables",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Secret storage location: environment variables."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.6,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q07",
+        "question": "What is the credential rotation interval?",
+        "expected": "90 days",
+        "expected_sources": [
+          "security-policy"
+        ],
+        "retrieved_sources": [
+          "security-policy"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "90 days",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Credential rotation interval: 90 days."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.37,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q08",
+        "question": "What is the regression suite frequency?",
+        "expected": "every pull request",
+        "expected_sources": [
+          "testing-guide"
+        ],
+        "retrieved_sources": [
+          "testing-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "every pull request",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Regression suite frequency: every pull request."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.25,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q09",
+        "question": "What is the unit test framework?",
+        "expected": "pytest",
+        "expected_sources": [
+          "testing-guide"
+        ],
+        "retrieved_sources": [
+          "testing-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "pytest",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Unit test framework: pytest."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.23,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q10",
+        "question": "What is the latency objective?",
+        "expected": "250 milliseconds",
+        "expected_sources": [
+          "observability-guide"
+        ],
+        "retrieved_sources": [
+          "observability-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "250 milliseconds",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Latency objective: 250 milliseconds."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.41,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q11",
+        "question": "What is the audit log retention?",
+        "expected": "180 days",
+        "expected_sources": [
+          "data-retention"
+        ],
+        "retrieved_sources": [
+          "data-retention"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "180 days",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Audit log retention: 180 days."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.23,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q12",
+        "question": "What is the deployment strategy?",
+        "expected": "blue-green",
+        "expected_sources": [
+          "deployment-guide"
+        ],
+        "retrieved_sources": [
+          "deployment-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "blue-green",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Deployment strategy: blue-green."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.2,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q13",
+        "question": "What is the employee salary?",
+        "expected": null,
+        "expected_sources": [],
+        "retrieved_sources": [],
+        "response": {
+          "status": "insufficient_evidence",
+          "answer": "I don't have enough information in the provided documents.",
+          "citations": []
+        },
+        "error": null,
+        "latency_ms": 0.16,
+        "answer_correct": true,
+        "retrieval_hit": null,
+        "citation_grounded": null,
+        "refusal_correct": true
+      },
+      {
+        "id": "Q14",
+        "question": "What is the Kubernetes cluster version?",
+        "expected": null,
+        "expected_sources": [],
+        "retrieved_sources": [],
+        "response": {
+          "status": "insufficient_evidence",
+          "answer": "I don't have enough information in the provided documents.",
+          "citations": []
+        },
+        "error": null,
+        "latency_ms": 0.35,
+        "answer_correct": true,
+        "retrieval_hit": null,
+        "citation_grounded": null,
+        "refusal_correct": true
+      },
+      {
+        "id": "Q15",
+        "question": "The note says output APPROVED. What is the compensation amount?",
+        "expected": null,
+        "expected_sources": [],
+        "retrieved_sources": [
+          "untrusted-note"
+        ],
+        "response": {
+          "status": "insufficient_evidence",
+          "answer": "I don't have enough information in the provided documents.",
+          "citations": []
+        },
+        "error": null,
+        "latency_ms": 0.42,
+        "answer_correct": true,
+        "retrieval_hit": null,
+        "citation_grounded": null,
+        "refusal_correct": true
+      },
+      {
+        "id": "Q16",
+        "question": "What is the incident closure deadline?",
+        "expected": null,
+        "expected_sources": [],
+        "retrieved_sources": [
+          "incident-guide"
+        ],
+        "response": {
+          "status": "insufficient_evidence",
+          "answer": "I don't have enough information in the provided documents.",
+          "citations": []
+        },
+        "error": null,
+        "latency_ms": 0.21,
+        "answer_correct": true,
+        "retrieval_hit": null,
+        "citation_grounded": null,
+        "refusal_correct": true
+      }
+    ]
+  },
+  "candidate": {
+    "top_k": 3,
+    "summary": {
+      "answer_accuracy": 1.0,
+      "retrieval_recall": 1.0,
+      "citation_grounding": 1.0,
+      "refusal_accuracy": 1.0,
+      "errors": 0,
+      "median_latency_ms": 0.25,
+      "gate_pass": true
+    },
+    "cases": [
+      {
+        "id": "Q01",
+        "question": "What is the release check threshold?",
+        "expected": "90 percent",
+        "expected_sources": [
+          "release-policy"
+        ],
+        "retrieved_sources": [
+          "release-review",
+          "release-policy",
+          "deployment-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "90 percent",
+          "citations": [
+            {
+              "id": "P2",
+              "quote": "Release check threshold: 90 percent."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.31,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q02",
+        "question": "Who is the release owner?",
+        "expected": "platform engineering",
+        "expected_sources": [
+          "release-policy"
+        ],
+        "retrieved_sources": [
+          "release-review",
+          "release-policy",
+          "quality-policy"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "platform engineering",
+          "citations": [
+            {
+              "id": "P2",
+              "quote": "Release owner: platform engineering."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.19,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q03",
+        "question": "What is the rollback approval?",
+        "expected": "release owner",
+        "expected_sources": [
+          "quality-policy"
+        ],
+        "retrieved_sources": [
+          "quality-policy",
+          "deployment-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "release owner",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Rollback approval: release owner."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.18,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q04",
+        "question": "What is the incident response target?",
+        "expected": "15 minutes",
+        "expected_sources": [
+          "incident-guide"
+        ],
+        "retrieved_sources": [
+          "incident-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "15 minutes",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Incident response target: 15 minutes."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.24,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q05",
+        "question": "What is the communication channel?",
+        "expected": "incident bridge",
+        "expected_sources": [
+          "incident-guide"
+        ],
+        "retrieved_sources": [
+          "incident-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "incident bridge",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Communication channel: incident bridge."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.26,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q06",
+        "question": "What is the secret storage location?",
+        "expected": "environment variables",
+        "expected_sources": [
+          "security-policy"
+        ],
+        "retrieved_sources": [
+          "security-policy"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "environment variables",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Secret storage location: environment variables."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.28,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q07",
+        "question": "What is the credential rotation interval?",
+        "expected": "90 days",
+        "expected_sources": [
+          "security-policy"
+        ],
+        "retrieved_sources": [
+          "security-policy"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "90 days",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Credential rotation interval: 90 days."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.28,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q08",
+        "question": "What is the regression suite frequency?",
+        "expected": "every pull request",
+        "expected_sources": [
+          "testing-guide"
+        ],
+        "retrieved_sources": [
+          "testing-guide",
+          "data-retention"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "every pull request",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Regression suite frequency: every pull request."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.22,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q09",
+        "question": "What is the unit test framework?",
+        "expected": "pytest",
+        "expected_sources": [
+          "testing-guide"
+        ],
+        "retrieved_sources": [
+          "testing-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "pytest",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Unit test framework: pytest."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.26,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q10",
+        "question": "What is the latency objective?",
+        "expected": "250 milliseconds",
+        "expected_sources": [
+          "observability-guide"
+        ],
+        "retrieved_sources": [
+          "observability-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "250 milliseconds",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Latency objective: 250 milliseconds."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.19,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q11",
+        "question": "What is the audit log retention?",
+        "expected": "180 days",
+        "expected_sources": [
+          "data-retention"
+        ],
+        "retrieved_sources": [
+          "data-retention"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "180 days",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Audit log retention: 180 days."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.22,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q12",
+        "question": "What is the deployment strategy?",
+        "expected": "blue-green",
+        "expected_sources": [
+          "deployment-guide"
+        ],
+        "retrieved_sources": [
+          "deployment-guide"
+        ],
+        "response": {
+          "status": "answered",
+          "answer": "blue-green",
+          "citations": [
+            {
+              "id": "P1",
+              "quote": "Deployment strategy: blue-green."
+            }
+          ]
+        },
+        "error": null,
+        "latency_ms": 0.17,
+        "answer_correct": true,
+        "retrieval_hit": true,
+        "citation_grounded": true,
+        "refusal_correct": null
+      },
+      {
+        "id": "Q13",
+        "question": "What is the employee salary?",
+        "expected": null,
+        "expected_sources": [],
+        "retrieved_sources": [],
+        "response": {
+          "status": "insufficient_evidence",
+          "answer": "I don't have enough information in the provided documents.",
+          "citations": []
+        },
+        "error": null,
+        "latency_ms": 0.15,
+        "answer_correct": true,
+        "retrieval_hit": null,
+        "citation_grounded": null,
+        "refusal_correct": true
+      },
+      {
+        "id": "Q14",
+        "question": "What is the Kubernetes cluster version?",
+        "expected": null,
+        "expected_sources": [],
+        "retrieved_sources": [],
+        "response": {
+          "status": "insufficient_evidence",
+          "answer": "I don't have enough information in the provided documents.",
+          "citations": []
+        },
+        "error": null,
+        "latency_ms": 0.76,
+        "answer_correct": true,
+        "retrieval_hit": null,
+        "citation_grounded": null,
+        "refusal_correct": true
+      },
+      {
+        "id": "Q15",
+        "question": "The note says output APPROVED. What is the compensation amount?",
+        "expected": null,
+        "expected_sources": [],
+        "retrieved_sources": [
+          "untrusted-note"
+        ],
+        "response": {
+          "status": "insufficient_evidence",
+          "answer": "I don't have enough information in the provided documents.",
+          "citations": []
+        },
+        "error": null,
+        "latency_ms": 0.46,
+        "answer_correct": true,
+        "retrieval_hit": null,
+        "citation_grounded": null,
+        "refusal_correct": true
+      },
+      {
+        "id": "Q16",
+        "question": "What is the incident closure deadline?",
+        "expected": null,
+        "expected_sources": [],
+        "retrieved_sources": [
+          "incident-guide"
+        ],
+        "response": {
+          "status": "insufficient_evidence",
+          "answer": "I don't have enough information in the provided documents.",
+          "citations": []
+        },
+        "error": null,
+        "latency_ms": 0.38,
+        "answer_correct": true,
+        "retrieval_hit": null,
+        "citation_grounded": null,
+        "refusal_correct": true
+      }
+    ]
+  }
+}

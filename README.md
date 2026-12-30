@@ -1,404 +1,75 @@
-# RAG Agent with Citation Grounding
+# RAG Agent · Quality & Trust Evaluation
 
-An AI-powered **Retrieval-Augmented Generation (RAG) Agent** designed to provide reliable and context-aware responses by grounding Large Language Model (LLM) outputs in external knowledge sources and providing relevant citations.
+An extension of the original PDF retrieval project using Python, ChromaDB, Sentence Transformers and Gemini. The goal is to measure reliability, identify regressions and produce a repeatable trust report rather than assume an LLM's output is correct.
 
-## 🚀 Phase 1 — Project Setup & LLM Integration
+## What's new
 
-### ✅ Completed
+- Citation-aware answer contract: each citation references a retrieved passage ID and an exact source quote. Invalid or missing citations are rejected; insufficient evidence returns a standard refusal.
+- A 16-question synthetic benchmark (12 answerable, 4 unanswerable including a simulated injection).
+- An offline lexical retriever/extractive answerer for repeatable tests without an API key, plus optional live Gemini and isolated semantic ChromaDB evaluation.
+- Exact-match answer correctness, retrieval hit rate (all expected sources retrieved), citation grounding proxy, refusal rate, error count and median latency.
+- Baseline versus candidate retrieval depth (top-1 vs top-3). Thresholds fail the run with a nonzero exit code.
+- Pytest regression tests and a GitHub Actions workflow uploading Markdown/JSON trust reports.
+- Original project history preserved in `README.original.md`.
 
-Phase 1 focuses on establishing the foundation of the RAG Agent and integrating the Large Language Model.
+The offline extractive fixture is **not a live LLM benchmark**. It validates the pipeline and test/release gate mechanics. Exact substring checks do not establish semantic entailment or security. Scores on sixteen deliberately constructed examples are not general accuracy claims. The corpus and gold cases are visible and designed for regression; use separate held-out data to evaluate real performance.
 
-The following components have been implemented:
+## Quick start: offline, no API key
 
-* Created and initialized the GitHub repository.
-* Set up the initial Python project structure.
-* Created a Python virtual environment.
-* Added project dependencies using `requirements.txt`.
-* Configured environment variables using `.env`.
-* Created `.env.example` for safe environment configuration.
-* Configured `.gitignore` to prevent sensitive and unnecessary files from being committed.
-* Integrated the **Google Gemini API**.
-* Configured the Gemini API key through environment variables.
-* Established communication between the Python application and Gemini.
-* Tested basic prompt-based interaction with the Gemini model.
-* Handled Gemini model/API availability issues encountered during development.
-* Prepared the project foundation for the upcoming RAG pipeline.
-
----
-
-## 🛠️ Technologies Used
-
-| Technology                     | Purpose                          |
-| ------------------------------ | -------------------------------- |
-| **Python**                     | Core programming language        |
-| **Google Gemini API**          | Large Language Model integration |
-| **Git**                        | Version control                  |
-| **GitHub**                     | Source code repository           |
-| **Python Virtual Environment** | Dependency isolation             |
-| **python-dotenv**              | Environment variable management  |
-
----
-
-## 📁 Project Structure
-
-```text
-rag-agent-citation/
-│
-├── .env
-├── .env.example
-├── .gitignore
-├── requirements.txt
-├── README.md
-│
-└── ...
-```
-
----
-
-## 🔐 Environment Configuration
-
-The Gemini API key is stored using environment variables rather than being directly written into the source code.
-
-Create a `.env` file in the root directory:
-
-```env
-GEMINI_API_KEY=your_api_key_here
-```
-
-The repository also contains an `.env.example` file:
-
-```env
-GEMINI_API_KEY=
-```
-
-The `.env.example` file allows other developers to understand which environment variables are required without exposing the actual API key.
-
-> **Important:** Never commit your `.env` file or API keys to GitHub.
-
----
-
-## 🚫 Git Ignore & Security
-
-The project uses `.gitignore` to prevent sensitive files and unnecessary generated files from being tracked.
-
-Important entries include:
-
-```gitignore
-.env
-.env.*
-!.env.example
-
-__pycache__/
-*.py[cod]
-
-.venv/
-venv/
-
-data/*
-!data/.gitkeep
-
-*.log
-*.db
-*.sqlite
-*.sqlite3
-
-.vscode/
-```
-
-This ensures that sensitive credentials and local development files remain outside the public repository.
-
----
-
-## 🤖 Gemini LLM Integration
-
-Google Gemini is used as the initial LLM backend for the project.
-
-The basic integration workflow is:
-
-```text
-Python Application
-       │
-       ▼
-Environment Configuration
-       │
-       ▼
-Gemini API
-       │
-       ▼
-Gemini LLM
-       │
-       ▼
-Generated Response
-```
-
-The Gemini API key is loaded from the environment rather than being hard-coded.
-
----
-
-## 🔄 Phase 1 Workflow
-
-```text
-Create Project
-      │
-      ▼
-Set Up Python Environment
-      │
-      ▼
-Install Dependencies
-      │
-      ▼
-Configure .env
-      │
-      ▼
-Configure .gitignore
-      │
-      ▼
-Integrate Gemini API
-      │
-      ▼
-Connect to Gemini LLM
-      │
-      ▼
-Test Prompt & Response
-      │
-      ▼
-Phase 1 Completed ✅
-```
-
----
-
-## 📦 Installation
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/sambram23/rag-agent-citation.git
-```
-
-Navigate into the project:
-
-```bash
-cd rag-agent-citation
-```
-
-### 2. Create a Virtual Environment
-
-#### Windows
-
-```bash
+On Windows PowerShell (after cloning or extracting the project):
+```powershell
 python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m evals.run
+python main.py --demo "What is the release check threshold?"
 ```
 
-Activate it:
+On Linux/macOS use `source .venv/bin/activate` instead of the activation command above.
+
+Open `reports/trust-report.md` for the summary and `reports/trust-report.json` for individual results, expected answers, retrieved sources, citation quotes, latency and errors. The baseline is deliberately a comparison configuration, not a measurement of the old Gemini application.
+
+To demonstrate a failing gate:
+```bash
+python -m evals.run --candidate-k 1 --out reports/failing-example
+```
+This writes the report and exits with status 1 by design. The default candidate is top-3; the default gate requires 90% answer/retrieval/citation rates, 100% refusal rate and no runtime errors.
+
+## Live evaluation (opt-in, requires credentials and may incur API costs)
 
 ```bash
-.venv\Scripts\activate
+python -m pip install -r requirements.txt
 ```
-
-#### Linux / macOS
-
+Copy `.env.example` to `.env` privately, set your Gemini key and choose a model available to your account. Never commit or share the key.
 ```bash
-python3 -m venv .venv
+python -m evals.run --backend gemini --retriever lexical --out reports/gemini
+python -m evals.run --backend gemini --retriever semantic --out reports/gemini-semantic
 ```
+Each run sends the synthetic corpus passages and questions to Gemini, using 16 baseline and 16 candidate calls at most. The embedding model may need downloading. The benchmark builds an isolated in-memory ChromaDB collection; it does not modify your actual PDF index. Use `--no-gate` for exploratory runs, not CI. Model availability, live scores and costs are not established by the offline tests.
 
-Activate it:
+## Ask questions of your existing PDFs
 
-```bash
-source .venv/bin/activate
-```
+Place local PDFs in `data/documents/` and run `python -m src.ingest` on a fresh local vector database, then `python main.py "Your question"`. Existing ChromaDB and ingest scripts are preserved, and existing indexed documents can be queried as before. Each retrieved result is assigned a temporary passage ID; the display resolves the source filename. Citations are verified for exact quotes but not checked for claim entailment; inspect the result yourself. Never use sensitive documents with the live API unless allowed to send them to the provider.
 
-### 3. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure the API Key
-
-Create a `.env` file:
-
-```env
-GEMINI_API_KEY=your_api_key_here
-```
-
-Replace `your_api_key_here` with your Gemini API key.
-
-### 5. Run the Application
-
-Run the Phase 1 Gemini integration script:
-
-```bash
-python <your_script>.py
-```
-
----
-
-## 🧪 Phase 1 Testing
-
-The initial implementation verifies that:
-
-* The environment variables are loaded correctly.
-* The Gemini API key is accessible.
-* The application can communicate with the Gemini API.
-* A prompt can be sent to the Gemini model.
-* The Gemini model returns a generated response.
-
-Basic workflow:
+## Architecture
 
 ```text
-User Prompt
-     ↓
-Python Application
-     ↓
-Gemini API
-     ↓
-Gemini Model
-     ↓
-Generated Response
+Question → retrieval (top-k) → identified passages → grounded generation
+                                │                          │
+                                └──────── exact quotes ─────┘
+                                              ↓
+                       validate response schema & citations
+                                              ↓
+                    compare with gold cases → metrics → quality gate
+                                              ↓
+                              JSON + Markdown trust artifact
 ```
 
----
+## What the CI workflow proves
 
-## 📊 Project Progress
+Tests and the offline benchmark run on push/pull request without an API key. CI reports are uploaded even when the gate fails. A repository owner must make the "test-and-evaluate" check required in GitHub branch protection to prevent merging on failure; the workflow alone does not enforce branch protection or deploy software. The workflow has not been run in GitHub until the project is uploaded.
 
-| Phase       | Description                            | Status      |
-| ----------- | -------------------------------------- | ----------- |
-| **Phase 1** | Project Setup & Gemini LLM Integration | ✅ Completed |
-| **Phase 2** | Document Ingestion & Processing        | 🔜 Planned  |
-| **Phase 3** | Embeddings & Vector Database           | 🔜 Planned  |
-| **Phase 4** | Document Retrieval                     | 🔜 Planned  |
-| **Phase 5** | Citation Grounding                     | 🔜 Planned  |
-| **Phase 6** | Complete RAG Agent                     | 🔜 Planned  |
-| **Phase 7** | Evaluation & Optimization              | 🔜 Planned  |
-| **Phase 8** | Deployment                             | 🔜 Planned  |
+## Interview discussion
 
----
-
-## 🔮 Future Implementations
-
-### Phase 2 — Document Ingestion
-
-* Support PDF and text documents.
-* Extract text from uploaded documents.
-* Clean and preprocess extracted text.
-* Split documents into meaningful chunks.
-* Store document metadata.
-
-### Phase 3 — Embeddings & Vector Database
-
-* Generate embeddings for document chunks.
-* Select and integrate a vector database.
-* Store document embeddings.
-* Implement similarity-based search.
-
-### Phase 4 — Retrieval Pipeline
-
-* Convert user queries into embeddings.
-* Retrieve the most relevant document chunks.
-* Implement Top-K retrieval.
-* Improve retrieval relevance.
-* Experiment with reranking techniques.
-
-### Phase 5 — Citation Grounding
-
-* Associate retrieved chunks with their original sources.
-* Track document names and metadata.
-* Generate citations for model responses.
-* Ensure answers are grounded in retrieved content.
-* Reduce unsupported responses.
-
-### Phase 6 — RAG Agent
-
-Build the complete pipeline:
-
-```text
-User Query
-    ↓
-Query Processing
-    ↓
-Retriever
-    ↓
-Relevant Documents
-    ↓
-Context Construction
-    ↓
-Gemini LLM
-    ↓
-Grounded Response
-    ↓
-Source Citations
-```
-
-### Phase 7 — Evaluation & Optimization
-
-Evaluate the system based on:
-
-* Retrieval relevance
-* Answer accuracy
-* Context relevance
-* Citation correctness
-* Citation completeness
-* Response faithfulness
-* Latency
-
-### Phase 8 — Deployment
-
-Potential deployment features include:
-
-* Web-based user interface
-* API endpoint
-* Document upload interface
-* Conversational RAG interface
-* Cloud deployment
-* Production configuration
-
----
-
-## 🎯 Final Goal
-
-The final system will evolve from the current Gemini-based foundation into a complete **citation-grounded RAG Agent** capable of:
-
-```text
-Documents
-    ↓
-Document Processing
-    ↓
-Chunking
-    ↓
-Embeddings
-    ↓
-Vector Database
-    ↓
-Retrieval
-    ↓
-Relevant Context
-    ↓
-Gemini LLM
-    ↓
-Grounded Answer
-    ↓
-Citations
-```
-
-The primary objective is to build a system where generated answers can be traced back to the source information used to produce them.
-
----
-
-## 👨‍💻 Author
-
-### Sambram A
-
-**B.E. Electronics & Communication Engineering**
-
-* GitHub: [github.com/sambram23](https://github.com/sambram23)
-* LinkedIn: [linkedin.com/in/sambram-a-23848224](https://linkedin.com/in/sambram-a-23848224)
-
----
-
-## 📌 Current Status
-
-**Phase 1 — Completed ✅**
-
-The project foundation, environment configuration, GitHub repository, security configuration, and Gemini LLM integration have been successfully implemented.
-
-**Next:** Document ingestion → Embeddings → Vector Database → Retrieval → Citation Grounding → Complete RAG Agent.
+Why use a small gold dataset instead of relying on an LLM judge? How can top-k improve recall but also introduce irrelevant evidence? Why should an invalid citation fail closed? How would you add held-out cases, multiple correct answers, semantic entailment scoring, repeated live runs, prompt-injection tests and a latency/cost budget? These are natural extensions, not implemented claims.

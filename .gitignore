@@ -33,3 +33,5 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+# Example configuration has no secrets
+!.env.example
