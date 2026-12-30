@@ -68,8 +68,4 @@ Question → retrieval (top-k) → identified passages → grounded generation
 
 ## What the CI workflow proves
 
-Tests and the offline benchmark run on push/pull request without an API key. CI reports are uploaded even when the gate fails. A repository owner must make the "test-and-evaluate" check required in GitHub branch protection to prevent merging on failure; the workflow alone does not enforce branch protection or deploy software. The workflow has not been run in GitHub until the project is uploaded.
-
-## Interview discussion
-
-Why use a small gold dataset instead of relying on an LLM judge? How can top-k improve recall but also introduce irrelevant evidence? Why should an invalid citation fail closed? How would you add held-out cases, multiple correct answers, semantic entailment scoring, repeated live runs, prompt-injection tests and a latency/cost budget? These are natural extensions, not implemented claims.
+Tests and the offline benchmark run on push/pull request without an API key. CI reports are uploaded even when the gate fails. A repository owner must make the "test-and-evaluate" check required in GitHub branch protection to prevent merging on failure; the workflow alone does not enforce branch protection or deploy software. The [first GitHub Actions run](https://github.com/sambram23/rag-agent-citation/actions/runs/52779548336) passed, including tests, offline evaluation and report upload.
